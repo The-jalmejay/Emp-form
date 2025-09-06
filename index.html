@@ -1,0 +1,196 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        background: black;
+        color: white;
+    }
+
+    .container {
+        margin: 100px;
+    }
+
+    .form-group {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-input {
+        border: 1px solid white;
+        background-color: black;
+        color: white;
+        width: 300px;
+        height: 25px;
+    }
+
+    .form-input:focus {
+        border-color: blue;
+    }
+
+    .form-input:hover {
+        border-color: blue;
+    }
+
+    #button {
+        background-color: white;
+        color: black;
+        padding: 7px 30px;
+        margin-top: 30px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #button:hover {
+        filter: drop-shadow(0 0 0.3rem white);
+    }
+
+    .mt50 {
+        margin-top: 50px;
+    }
+
+    .zero {
+        color: rgb(125, 134, 142);
+    }
+
+    .message {
+        margin-top: 10px;
+        font-weigth: bold;
+    }
+
+    .error {
+        color: red;
+    }
+
+    .success {
+        color: green;
+    }
+
+    .emp {
+        margin: 10px 0;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .emp-span-1 {
+        display: flex;
+        border: 1px solid white;
+        border-radius: 8px;
+        padding: 10px 15px;
+        gap: 40px;
+        margin-right: 20px;
+    }
+    .emp-span{
+        padding-right: 30px;
+    }
+
+    .emp button {
+        background: white;
+        color: black;
+        border: none;
+        padding: 7px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .emp button:hover {
+        filter: drop-shadow(0 0 0.3rem white);
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h2>New Employees</h2>
+        <form>
+            <div class="form-group">
+                <div>
+                    <lable for="name">Enter Name</lable><br>
+                    <input type="text" class="form-input" id="name" placeholder="Enter your name" required />
+                </div>
+                <div>
+                    <lable for="profession">Enter Profession</lable><br>
+                    <input type="text" class="form-input" id="profession" placeholder="Enter your profession"
+                        required />
+                </div>
+                <div>
+                    <lable for="age">Enter Age</lable><br>
+                    <input type="number" min="1" max="100" class="form-input" id="age" placeholder="Enter your age"
+                        required />
+                </div>
+            </div>
+            <button type="button" onclick="addEmployee()" id="button">Add User</button>
+        </form>
+        <p id="msg"></p>
+        <div>
+            <h2 class="mt50">Added Employees</h2>
+            <div id="table">
+                <p class="zero">You have 0 Employees</p>
+            </div>
+        </div>
+        <script>
+            let employees = [];
+            let idCounter = 1;
+            function addEmployee() {
+                const name = document.getElementById("name").value.trim();
+                const profession = document.getElementById("profession").value.trim();
+                const age = document.getElementById("age").value.trim();
+                const message = document.getElementById("msg");
+
+                message.textContent = "";
+
+                if (!name || !profession || !age) {
+                    message.textContent = "Error : Please Make sure All the filled before adding in an employee !";
+                    message.className = "message error";
+                    return;
+                }
+
+                const emp = {
+                    id: idCounter++,
+                    name: name,
+                    profession: profession,
+                    age: parseInt(age),
+                };
+                employees.push(emp);
+                message.textContent = "Success : Employee Added!";
+                message.className = "message success";
+
+                displayEmployees();
+
+                document.getElementById("name").value = "";
+                document.getElementById("profession").value = "";
+                document.getElementById("age").value = "";
+                setTimeout(() => {
+                    message.textContent = "";
+                }, 5000);
+
+            }
+
+            function displayEmployees() {
+                const employeeDiv = document.getElementById("table");
+                employeeDiv.innerHTML = "";
+                employees.forEach((emp) => {
+                    const empDiv = document.createElement("div");
+                    empDiv.className = "emp";
+                    empDiv.innerHTML = `<span class="emp-span-1"><span class="emp-span" >${emp.id}.</span><span class="emp-span" > Name : ${emp.name} </span><span class="emp-span" >Profession: ${emp.profession}</span><span class="emp-span" > Age: ${emp.age}</span></span><button onclick="deleteEmployee(${emp.id})">Delete User</button>`;
+                    employeeDiv.appendChild(empDiv);
+                });
+            }
+
+            function deleteEmployee(id) {
+                employees = employees.filter(emp => emp.id !== id);
+                displayEmployees();
+                const message = document.getElementById("msg");
+                message.textContent = "";
+            }
+        </script>
+</body>
+
+</html>
